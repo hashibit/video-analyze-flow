@@ -76,7 +76,7 @@ uv run python -m workflow_manager
 cd workflow-worker
 uv sync --all-extras
 cp .env.example .env    # set WORKFLOW_WORKFLOW_MANAGER_HOST etc.
-uv run python -m workflow_worker.interfaces.cli.worker
+uv run python -m workflow_worker.interfaces.cli.main
 ```
 
 ### Docker Compose Deployment

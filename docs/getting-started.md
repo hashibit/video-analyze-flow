@@ -71,7 +71,7 @@ WORKFLOW_MEDIA_DATA_SOURCE=local_ffmpeg          # Video decode backend
 
 ```bash
 # Start the Worker
-uv run python -m workflow_worker.interfaces.cli.worker
+uv run python -m workflow_worker.interfaces.cli.main
 ```
 
 ---

@@ -21,7 +21,7 @@ uv sync --all-extras
 cp .env.example .env   # set WORKFLOW_WORKFLOW_MANAGER_HOST etc.
 
 # Run the worker
-uv run python -m workflow_worker.interfaces.cli.worker
+uv run python -m workflow_worker.interfaces.cli.main
 ```
 
 ---

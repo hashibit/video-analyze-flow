@@ -54,7 +54,7 @@ class Worker:
                 stub = _get_manager_stub(channel, self.logger)
                 if not stub:
                     self.logger.error(f"cannot get manager grpc stub for {endpoint}")
-                    return
+                    continue
 
                 try:
                     stub.Heartbeat(HeartbeatRequest(worker_id=self.worker_id))

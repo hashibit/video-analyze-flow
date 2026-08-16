@@ -185,7 +185,7 @@ Enable debug logging:
 
 ```bash
 # Worker
-WORKFLOW_IS_DEBUG=true uv run python -m workflow_worker.interfaces.cli.worker
+WORKFLOW_IS_DEBUG=true uv run python -m workflow_worker.interfaces.cli.main
 
 # Manager
 DEBUG=true uv run python -m workflow_manager
