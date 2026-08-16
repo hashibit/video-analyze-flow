@@ -168,7 +168,7 @@ workflow-manager
     · APScheduler dispatches to waiting workers
     │ gRPC: GetJob → JobInfo
     ▼
-Interfaces Layer  ·  interfaces/cli/worker.py
+Interfaces Layer  ·  interfaces/cli/main.py
     · Polls every 10 s, maintains ≤4 concurrent tasks
     · Parses JobInfo, launches run_job()
     │

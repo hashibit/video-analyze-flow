@@ -4,7 +4,6 @@
 检查 Python 版本和已安装的依赖
 """
 import sys
-from pathlib import Path
 
 def check_python_version():
     """检查 Python 版本"""
@@ -48,9 +47,15 @@ def main():
     core_packages = [
         ("pydantic", "2.0.0", "pydantic"),
         ("requests", None, "requests"),
-        ("aiohttp", None, "aiohttp"),
         ("dynaconf", None, "dynaconf"),
-        ("tqdm", None, "tqdm"),
+        ("numpy", "2.0.0", "numpy"),
+        ("grpcio", None, "grpc"),
+        ("protobuf", "4.0.0", "google.protobuf"),
+        ("opencv-python", None, "cv2"),
+        ("ffmpeg-python", None, "ffmpeg"),
+        ("janus", None, "janus"),
+        ("matplotlib", None, "matplotlib"),
+        ("pypinyin", None, "pypinyin"),
     ]
     core_ok = all(check_package(*pkg) for pkg in core_packages)
     print()
@@ -58,31 +63,14 @@ def main():
     # 可选依赖组
     print("📦 可选依赖")
 
-    # gRPC
-    print("   gRPC 和 Protobuf:")
-    grpc_ok = all([
-        check_package("grpcio", None, "grpc"),
-        check_package("protobuf", "4.0.0", "google.protobuf"),
-    ])
-    print()
-
-    # 媒体处理
+    # 媒体处理（可选部分）
     print("   媒体处理:")
-    media_ok = all([
-        check_package("numpy", "2.0.0", "numpy"),
-        check_package("opencv-python", None, "cv2"),
-        check_package("ffmpeg-python", None, "ffmpeg"),
-    ])
+    media_ok = check_package("pillow", None, "PIL")
     print()
 
     # 存储
     print("   存储:")
     storage_ok = check_package("minio", None, "minio")
-    print()
-
-    # 异步
-    print("   异步支持:")
-    async_ok = check_package("janus", None, "janus")
     print()
 
     # 数据库
@@ -98,20 +86,12 @@ def main():
     ])
     print()
 
-    # 工具
-    print("   其他工具:")
-    tools_ok = all([
-        check_package("XlsxWriter", None, "xlsxwriter"),
-        check_package("pypinyin", None, "pypinyin"),
-        check_package("authlib", None, "authlib"),
-    ])
-    print()
-
     # 开发工具
     print("🔧 开发工具:")
     dev_ok = all([
         check_package("black", None, "black"),
-        check_package("pylint", None, "pylint"),
+        check_package("pytest", None, "pytest"),
+        check_package("basedpyright", None, "basedpyright"),
     ])
     print()
 
@@ -120,13 +100,10 @@ def main():
     print("📊 总结")
     print("=" * 50)
     print(f"   ✅ 核心依赖: {'OK' if core_ok else 'FAILED'}")
-    print(f"   ✅ gRPC: {'OK' if grpc_ok else 'NOT INSTALLED'}")
     print(f"   ✅ 媒体处理: {'OK' if media_ok else 'NOT INSTALLED'}")
     print(f"   ✅ 存储: {'OK' if storage_ok else 'NOT INSTALLED'}")
-    print(f"   ✅ 异步: {'OK' if async_ok else 'NOT INSTALLED'}")
     print(f"   ✅ 数据库: {'OK' if db_ok else 'NOT INSTALLED'}")
     print(f"   ✅ Thrift: {'OK' if thrift_ok else 'NOT INSTALLED'}")
-    print(f"   ✅ 工具: {'OK' if tools_ok else 'NOT INSTALLED'}")
     print(f"   ✅ 开发工具: {'OK' if dev_ok else 'NOT INSTALLED'}")
     print()
 
@@ -134,12 +111,12 @@ def main():
         print("❌ 核心依赖缺失，请运行: uv sync")
         sys.exit(1)
 
-    if not (grpc_ok or media_ok or storage_ok):
-        print("⚠️  可选依赖未安装")
+    if not (media_ok and storage_ok and db_ok and thrift_ok):
+        print("⚠️  部分可选依赖未安装")
         print("   根据需要安装:")
         print("   ./scripts/install_deps.sh all")
         print("   或")
-        print("   uv sync --all")
+        print("   uv sync --all-extras")
 
     print("✅ 环境检查完成！")
 

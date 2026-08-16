@@ -3,7 +3,7 @@ import os
 import cv2  # pyright: ignore[reportMissingImports]
 import numpy as np
 import requests  # type: ignore[import-untyped]
-from six.moves import urllib_parse  # type: ignore[import-untyped] # pyright: ignore[reportMissingImports,reportMissingModuleSource]
+from urllib import parse
 from workflow_worker.domain.entities.frame import BatchFrame, Frame
 def get_image_bytes(frame: Frame):
     """Get frame bytes from Frame.
@@ -48,7 +48,7 @@ def get_data_from_url(url: str):
     image_bytes = None
     if not url:
         return image_bytes
-    file_url = urllib_parse.urlparse(url)
+    file_url = parse.urlparse(url)
     if file_url.scheme == "file":
         path = file_url.netloc + file_url.path
         with open(path, "rb") as fp:
